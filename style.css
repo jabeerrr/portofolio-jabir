@@ -1,0 +1,454 @@
+/* --- Variabel Warna & Font Dasar --- */
+:root {
+    /* Latar Belakang Elegan */
+    --bg-dark: #222831; 
+    
+    /* Warna Aksen Ceria (Pilih salah satu, hapus atau jadikan komentar yang lain) */
+    --accent-color: #FF6F61; /* Living Coral */
+    /* --accent-color: #F4C430; */ /* Saffron Yellow */
+
+    /* Warna Teks */
+    --text-primary: #F5F5F5; /* Off-White */
+    --text-secondary: #A9A9A9; /* Light Grey */
+
+    /* Font */
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+/* --- Gaya Global --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+h1 { font-size: 3.5rem; line-height: 1.2; }
+h2 { font-size: 2.5rem; }
+p { color: var(--text-secondary); margin-bottom: 1rem; }
+a { color: var(--text-primary); text-decoration: none; }
+
+/* --- Navigasi --- */
+.navbar {
+    padding: 1.5rem 0;
+    position: fixed;
+    width: 100%;
+    background-color: rgba(34, 40, 49, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.navbar nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.navbar nav ul li {
+    margin-left: 2rem;
+}
+
+.navbar nav a {
+    transition: color 0.3s ease;
+}
+
+.navbar nav a:hover {
+    color: var(--accent-color);
+}
+
+.btn-contact {
+    background-color: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.btn-contact:hover {
+    background-color: var(--accent-color);
+    color: var(--bg-dark);
+}
+
+/* --- Hero Section --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px; /* Jarak dari navbar */
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text p:first-child {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+}
+
+.social-icons {
+    margin-top: 2rem;
+}
+
+.social-icons a {
+    font-size: 3.2rem;
+    margin-right: 1.5rem;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: var(--accent-color);
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    max-width: 400px;
+    width: 100%;
+    height: auto;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* Organic Blob Shape */
+    animation: morph 8s ease-in-out infinite;
+}
+
+@keyframes morph {
+    0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    50% { border-radius: 60% 40% 30% 70% / 60% 70% 30% 40%; }
+    100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+}
+
+/* --- Bagian Umum (Services, Portfolio, Contact) --- */
+section {
+    padding: 6rem 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background-color: var(--accent-color);
+    margin: 0.5rem auto 0;
+}
+
+/* --- My Skills Section (UPDATED: Hard Skills & Soft Skills) --- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* dua kolom: kiri Hard, kanan Soft */
+    gap: 2.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+/* Untuk layar kecil, ubah jadi satu kolom */
+@media (max-width: 768px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Kolom berisi beberapa skill-item */
+.skills-column {
+  /* ruang untuk column-specific styling jika diperlukan */
+}
+
+/* Judul kecil untuk setiap kolom */
+.skills-subtitle {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+/* Skill item */
+.skill-item {
+  margin-bottom: 1.25rem;
+}
+
+/* header kecil untuk setiap skill (ikon + nama) */
+.skill-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.skill-header i {
+  font-size: 1.8rem; /* ukuran ikon */
+}
+
+/* nama skill */
+.skill-item h4,
+.skill-item h3 { /* support both h4 (new HTML) and h3 (old) */
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* progress bar (sama seperti sebelumnya, tapi pastikan tidak ada aturan konflik) */
+.progress-bar {
+    background-color: #2b3440;
+    border-radius: 20px;
+    height: 12px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background-color: var(--accent-color);
+    height: 100%;
+    border-radius: 20px;
+    width: 0%; /* Lebar awal 0% untuk animasi */
+    transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Pastikan ketika elemen kolom terlihat, progress-fill menggunakan nilai inline width
+   (inline style di HTML akan memberikan width; aturan ini hanya menjaga transisi berjalan) */
+.skills-column.visible .progress-fill,
+.fade-in.visible .progress-fill {
+    /* tidak override width; inline style tetap berlaku */
+}
+
+/* Warna ikon spesifik tetap dipertahankan (salin dari bagian sebelumnya jika ada) */
+.fa-html5 { color: #E34F26; }
+.fa-css3-alt { color: #1572B6; }
+.fa-js-square { color: #F7DF1E; }
+.fa-gamepad { color: #478CBF; }
+
+/* Minor polish: pastikan subtitle & spacing rapi pada mobile */
+@media (max-width: 480px) {
+  .skills-subtitle { font-size: 1.2rem; margin-bottom: 0.75rem; }
+  .skill-header i { font-size: 1.5rem; }
+}
+
+
+/* --- Portfolio Section --- */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease-out;
+}
+
+.portfolio-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.1));
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    opacity: 0;
+    transition: opacity 0.4s ease-out;
+}
+
+.portfolio-item:hover .portfolio-overlay {
+    opacity: 1;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.1);
+}
+
+/* --- Contact Section --- */
+.contact {
+    text-align: center;
+    background-color: #2b3440;
+}
+.btn-primary {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: #fff;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    margin-top: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+}
+
+/* --- Footer --- */
+.footer {
+    padding: 2rem 0;
+    text-align: center;
+    background-color: var(--bg-dark);
+    border-top: 1px solid #2b3440;
+}
+.footer p { color: var(--text-secondary); margin-bottom: 0; }
+
+/* --- Animasi Fade-in --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Media Queries (Responsif) --- */
+@media (max-width: 768px) {
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; }
+
+    .navbar nav { display: none; } /* Sederhana, bisa dikembangkan dengan menu burger */
+
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-text {
+        order: 2;
+    }
+    
+    .hero-image {
+        order: 1;
+        margin-bottom: 2rem;
+    }
+
+    .hero-image img { max-width: 280px; }
+}
+
+/* --- Warna Ikon Sosial Media Saat Hover --- */
+
+/* Aturan umum, sedikit diubah agar transisi lebih halus */
+.social-icons a:hover {
+    color: var(--text-primary); /* Warna dasar saat hover */
+    transform: translateY(-3px); /* Efek sedikit terangkat */
+    transition: all 0.3s ease;
+}
+
+/* Warna spesifik brand saat hover */
+.social-icons a:hover .fa-instagram {
+    color: #E4405F; /* Warna Instagram */
+}
+
+.social-icons a:hover .fa-whatsapp {
+    color: #25D366; /* Warna WhatsApp */
+}
+
+.social-icons a:hover .fa-discord {
+    color: #5865F2; /* Warna Discord (Blurple) */
+}
+
+/* --- Gaya Form Kontak --- */
+.contact-form {
+    max-width: 600px; /* Lebar maksimal form */
+    margin: 2rem auto 0; /* Posisi di tengah */
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background-color: #2b3440;
+    border: 2px solid #3e4a59;
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color); /* Ubah warna border saat di-klik */
+}
+
+/* Penyesuaian untuk tombol kirim di dalam form */
+.contact-form .btn-primary {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+}
+
